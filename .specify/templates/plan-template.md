@@ -40,7 +40,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- API-First Contract Design: HTTP contract changes are identified and mapped to
+  OpenAPI updates.
+- Secure and Explicit Configuration: configuration changes, secret handling,
+  HTTPS behavior, and error-handling impact are documented.
+- Test-Backed Delivery: required unit/integration tests are listed and planned
+  to fail before implementation.
+- Observability by Default: logging and diagnostics updates are defined for new
+  or changed request paths.
+- Keep It Minimal and Evolvable: added complexity is justified, with a simpler
+  rejected alternative captured in Complexity Tracking.
 
 ## Project Structure
 

@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: N/A -> 1.0.0
+- Modified principles:
+	- Template Principle 1 -> I. API-First Contract Design
+	- Template Principle 2 -> II. Secure and Explicit Configuration
+	- Template Principle 3 -> III. Test-Backed Delivery (NON-NEGOTIABLE)
+	- Template Principle 4 -> IV. Observability by Default
+	- Template Principle 5 -> V. Keep It Minimal and Evolvable
+- Added sections:
+	- Technology and Delivery Constraints
+	- Development and Review Workflow
+- Removed sections:
+	- None
+- Templates requiring updates:
+	- ✅ updated: .specify/templates/plan-template.md
+	- ✅ updated: .specify/templates/spec-template.md
+	- ✅ updated: .specify/templates/tasks-template.md
+	- ⚠ pending: .specify/templates/commands/*.md (directory not found)
+- Follow-up TODOs:
+	- None
+-->
+
+# Spec Project Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. API-First Contract Design
+Every externally reachable behavior MUST be defined as an HTTP contract before
+implementation starts. Contract changes MUST be reflected in OpenAPI output and
+documented in the active feature spec. This prevents accidental interface drift
+and keeps consumers aligned with delivered behavior.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Secure and Explicit Configuration
+Runtime behavior MUST be controlled through explicit configuration in
+environment-specific settings, never through hidden defaults in code. Secrets
+MUST NOT be committed to source control. HTTPS redirection, input validation,
+and safe error handling MUST remain enabled unless a documented exception is
+approved in the implementation plan.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-Backed Delivery (NON-NEGOTIABLE)
+Every behavior change MUST include automated tests that fail before the change
+and pass after implementation. At minimum, modified endpoints require
+integration tests, and modified business rules require unit tests. A feature is
+not complete while required tests are missing or failing.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observability by Default
+New or changed request flows MUST emit actionable logs at key decision points
+without exposing secrets or personally identifiable data. Production-impacting
+failures MUST produce enough context to reproduce and triage issues quickly.
+This is required for maintainability and reliable incident response.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Keep It Minimal and Evolvable
+Solutions MUST start with the simplest design that satisfies current
+requirements and preserves clear extension points. Introducing new layers,
+frameworks, or services requires a documented justification in the plan's
+Complexity Tracking section, including why a simpler approach was rejected.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology and Delivery Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Primary stack MUST remain ASP.NET Core on .NET (current target: net10.0)
+	unless an approved amendment updates this constitution.
+- Public endpoints MUST be represented in OpenAPI metadata for discoverability.
+- Nullable reference types MUST stay enabled.
+- CI or local validation before merge MUST include build and all required tests.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development and Review Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Each feature MUST start from a specification containing user scenarios,
+	functional requirements, and measurable success criteria.
+- Implementation plans MUST pass the Constitution Check gates before design and
+	again before execution.
+- Pull requests MUST include a short compliance note covering contract updates,
+	security/configuration impact, test evidence, and observability impact.
+- Reviewers MUST block merges that violate non-negotiable principles.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes local conventions when conflicts occur.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendment procedure:
+- Propose changes in a pull request that includes rationale, migration impact,
+	and template synchronization updates.
+- Obtain approval from at least one code owner or project maintainer.
+- Record version bump type using semantic versioning rules below.
+
+Versioning policy:
+- MAJOR: Removes or redefines a principle in a backward-incompatible way.
+- MINOR: Adds a new principle/section or materially expands governance.
+- PATCH: Clarifies wording without changing governance intent.
+
+Compliance review expectations:
+- Every plan, task list, and pull request MUST explicitly confirm compliance.
+- Non-compliance requires a documented exception with expiration or remediation
+	steps.
+- Runtime contributor guidance remains in .github/copilot-instructions.md and
+	MUST stay consistent with this constitution.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03

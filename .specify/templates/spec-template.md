@@ -93,6 +93,17 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Non-Functional Requirements *(mandatory)*
+
+- **NFR-001**: API contract impact MUST be identified, including OpenAPI changes
+  required by this feature.
+- **NFR-002**: Security and configuration impact MUST be documented (secrets,
+  validation, HTTPS, error handling).
+- **NFR-003**: Observability requirements MUST define logs/telemetry needed for
+  operating and troubleshooting the feature.
+- **NFR-004**: Performance expectations MUST include measurable limits when
+  request volume or latency is relevant to the feature.
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
