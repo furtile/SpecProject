@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "dgSpecHash": "EX4e4jqnyyw=",
+  "success": true,
+  "projectFilePath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\lucas.furtile\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
+    "C:\\Users\\lucas.furtile\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Ocorreu um erro ao obter os dados de vulnerabilidade do pacote: Não é possível carregar o índice de serviço para a origem https://brin3.pkgs.visualstudio.com/_packaging/Alper-Packages/nuget/v3/index.json.",
+      "projectPath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "targetGraphs": []
+    },
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Ocorreu um erro ao obter os dados de vulnerabilidade do pacote: Não é possível carregar o índice de serviço para a origem https://brin3.pkgs.visualstudio.com/_packaging/Alper-Binary-Repo/nuget/v3/index.json.",
+      "projectPath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "targetGraphs": []
+    },
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Ocorreu um erro ao obter os dados de vulnerabilidade do pacote: Não é possível carregar o índice de serviço para a origem https://brin3.pkgs.visualstudio.com/_packaging/Alper-Artifacts-Feed%40Local/nuget/v3/index.json.",
+      "projectPath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Repos\\Spec project\\SpecProject\\SpecProject.csproj",
+      "targetGraphs": []
+    }
+  ]
+}
