@@ -1,0 +1,159 @@
+openapi: 3.0.3
+info:
+  title: ReleaseCall CRUD API
+  version: 1.0.0
+  description: Contrato inicial para operacoes CRUD da entidade ReleaseCall (CI).
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/releasecalls:
+    get:
+      summary: Listar todas as CIs
+      operationId: listReleaseCalls
+      responses:
+        '200':
+          description: Lista de CIs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReleaseCall'
+    post:
+      summary: Cadastrar nova CI
+      operationId: createReleaseCall
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReleaseCallRequest'
+      responses:
+        '201':
+          description: CI criada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseCall'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/releasecalls/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Consultar CI por Guid
+      operationId: getReleaseCallById
+      responses:
+        '200':
+          description: CI encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseCall'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Atualizar CI existente
+      operationId: updateReleaseCall
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateReleaseCallRequest'
+      responses:
+        '200':
+          description: CI atualizada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseCall'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Excluir CI por Guid
+      operationId: deleteReleaseCall
+      responses:
+        '204':
+          description: CI excluida com sucesso
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  schemas:
+    ReleaseCall:
+      type: object
+      required:
+        - id
+        - createDate
+        - providerName
+        - lifeQty
+      properties:
+        id:
+          type: string
+          format: uuid
+        createDate:
+          type: string
+          format: date-time
+        modifiedDate:
+          type: string
+          format: date-time
+          nullable: true
+        providerName:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lifeQty:
+          type: integer
+          minimum: 0
+    CreateReleaseCallRequest:
+      type: object
+      required:
+        - providerName
+        - lifeQty
+      properties:
+        providerName:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lifeQty:
+          type: integer
+          minimum: 0
+      additionalProperties: false
+    UpdateReleaseCallRequest:
+      type: object
+      properties:
+        providerName:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lifeQty:
+          type: integer
+          minimum: 0
+      additionalProperties: false
+    ErrorResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+  responses:
+    BadRequest:
+      description: Requisicao invalida
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Recurso nao encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
