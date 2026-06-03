@@ -75,3 +75,9 @@ Cobertura minima esperada:
 - Atualizacao modifica `ModifiedDate` automaticamente.
 - Consulta por Guid inexistente retorna nao encontrado.
 - Exclusao remove o registro e impede nova consulta positiva.
+
+## 7. Notas de validacao (2026-06-03)
+
+- Build validado com sucesso em `dotnet build SpecProject.slnx -c Debug`.
+- Suite completa validada com sucesso em `dotnet test SpecProject.slnx -c Debug`.
+- Resultado mais recente: total 9 testes, 9 aprovados, 0 falhas, 0 ignorados.

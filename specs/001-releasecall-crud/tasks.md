@@ -18,12 +18,12 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Add EF Core and SQLite packages in SpecProject/SpecProject.csproj
-- [ ] T002 [P] Add xUnit test project scaffold in SpecProject.Tests/SpecProject.Tests.csproj
-- [ ] T003 [P] Add test references and solution wiring for SpecProject.Tests/SpecProject.Tests.csproj
-- [ ] T004 Configure SQLite connection string defaults in SpecProject/appsettings.json
-- [ ] T005 [P] Configure development SQLite connection in SpecProject/appsettings.Development.json
-- [ ] T006 Register OpenAPI and layered service composition bootstrap in SpecProject/Program.cs
+- [X] T001 Add EF Core and SQLite packages in SpecProject/SpecProject.csproj
+- [X] T002 [P] Add xUnit test project scaffold in SpecProject.Tests/SpecProject.Tests.csproj
+- [X] T003 [P] Add test references and solution wiring for SpecProject.Tests/SpecProject.Tests.csproj
+- [X] T004 Configure SQLite connection string defaults in SpecProject/appsettings.json
+- [X] T005 [P] Configure development SQLite connection in SpecProject/appsettings.Development.json
+- [X] T006 Register OpenAPI and layered service composition bootstrap in SpecProject/Program.cs
 
 ---
 
@@ -33,15 +33,15 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create domain entity and invariants in SpecProject/Domain/ReleaseCall.cs
-- [ ] T008 [P] Create application DTOs for create/update/read in SpecProject/Application/DTOs/ReleaseCallDtos.cs
-- [ ] T009 [P] Define repository contract in SpecProject/Application/Interfaces/IReleaseCallRepository.cs
-- [ ] T010 Implement EF Core DbContext and mapping in SpecProject/Infrastructure/Data/AppDbContext.cs
-- [ ] T011 Implement repository with SQLite persistence in SpecProject/Infrastructure/Repositories/ReleaseCallRepository.cs
-- [ ] T012 Implement migration-ready design-time context factory in SpecProject/Infrastructure/Data/AppDbContextFactory.cs
-- [ ] T013 Wire DI for DbContext/repository/services in SpecProject/Program.cs
-- [ ] T014 Implement shared API error contract and not-found handling in SpecProject/Presentation/Errors/ApiError.cs
-- [ ] T015 [P] Add request logging middleware configuration in SpecProject/Program.cs
+- [X] T007 Create domain entity and invariants in SpecProject/Domain/ReleaseCall.cs
+- [X] T008 [P] Create application DTOs for create/update/read in SpecProject/Application/DTOs/ReleaseCallDtos.cs
+- [X] T009 [P] Define repository contract in SpecProject/Application/Interfaces/IReleaseCallRepository.cs
+- [X] T010 Implement EF Core DbContext and mapping in SpecProject/Infrastructure/Data/AppDbContext.cs
+- [X] T011 Implement repository with SQLite persistence in SpecProject/Infrastructure/Repositories/ReleaseCallRepository.cs
+- [X] T012 Implement migration-ready design-time context factory in SpecProject/Infrastructure/Data/AppDbContextFactory.cs
+- [X] T013 Wire DI for DbContext/repository/services in SpecProject/Program.cs
+- [X] T014 Implement shared API error contract and not-found handling in SpecProject/Presentation/Errors/ApiError.cs
+- [X] T015 [P] Add request logging middleware configuration in SpecProject/Program.cs
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -55,16 +55,16 @@
 
 ### Tests for User Story 1 (REQUIRED) ⚠️
 
-- [ ] T016 [P] [US1] Add contract test for POST/GET endpoints in SpecProject.Tests/Integration/Contracts/ReleaseCallContractTests.cs
-- [ ] T017 [P] [US1] Add integration test for create and list journey in SpecProject.Tests/Integration/ReleaseCallCreateListTests.cs
-- [ ] T018 [P] [US1] Add unit test for create rules (`Id`/`CreateDate` auto) in SpecProject.Tests/Unit/ReleaseCallCreateRulesTests.cs
+- [X] T016 [P] [US1] Add contract test for POST/GET endpoints in SpecProject.Tests/Integration/Contracts/ReleaseCallContractTests.cs
+- [X] T017 [P] [US1] Add integration test for create and list journey in SpecProject.Tests/Integration/ReleaseCallCreateListTests.cs
+- [X] T018 [P] [US1] Add unit test for create rules (`Id`/`CreateDate` auto) in SpecProject.Tests/Unit/ReleaseCallCreateRulesTests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T019 [US1] Implement application service for create/list in SpecProject/Application/Services/ReleaseCallService.cs
-- [ ] T020 [US1] Implement create/list endpoints in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
-- [ ] T021 [US1] Add input validation for `ProviderName`/`LifeQty` in SpecProject/Presentation/Validators/ReleaseCallCreateValidator.cs
-- [ ] T022 [US1] Add create/list operational logs in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T019 [US1] Implement application service for create/list in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T020 [US1] Implement create/list endpoints in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
+- [X] T021 [US1] Add input validation for `ProviderName`/`LifeQty` in SpecProject/Presentation/Validators/ReleaseCallCreateValidator.cs
+- [X] T022 [US1] Add create/list operational logs in SpecProject/Application/Services/ReleaseCallService.cs
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -78,16 +78,16 @@
 
 ### Tests for User Story 2 (REQUIRED) ⚠️
 
-- [ ] T023 [P] [US2] Add contract test for GET/PUT by id in SpecProject.Tests/Integration/Contracts/ReleaseCallByIdContractTests.cs
-- [ ] T024 [P] [US2] Add integration test for get-by-id and update flow in SpecProject.Tests/Integration/ReleaseCallGetUpdateTests.cs
-- [ ] T025 [P] [US2] Add unit test for update rules (`ModifiedDate` auto) in SpecProject.Tests/Unit/ReleaseCallUpdateRulesTests.cs
+- [X] T023 [P] [US2] Add contract test for GET/PUT by id in SpecProject.Tests/Integration/Contracts/ReleaseCallByIdContractTests.cs
+- [X] T024 [P] [US2] Add integration test for get-by-id and update flow in SpecProject.Tests/Integration/ReleaseCallGetUpdateTests.cs
+- [X] T025 [P] [US2] Add unit test for update rules (`ModifiedDate` auto) in SpecProject.Tests/Unit/ReleaseCallUpdateRulesTests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] Extend application service with get-by-id/update logic in SpecProject/Application/Services/ReleaseCallService.cs
-- [ ] T027 [US2] Implement get-by-id and update endpoints in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
-- [ ] T028 [US2] Add update validation (at least one field + value rules) in SpecProject/Presentation/Validators/ReleaseCallUpdateValidator.cs
-- [ ] T029 [US2] Add not-found/update logs in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T026 [US2] Extend application service with get-by-id/update logic in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T027 [US2] Implement get-by-id and update endpoints in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
+- [X] T028 [US2] Add update validation (at least one field + value rules) in SpecProject/Presentation/Validators/ReleaseCallUpdateValidator.cs
+- [X] T029 [US2] Add not-found/update logs in SpecProject/Application/Services/ReleaseCallService.cs
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -101,15 +101,15 @@
 
 ### Tests for User Story 3 (REQUIRED) ⚠️
 
-- [ ] T030 [P] [US3] Add contract test for DELETE by id in SpecProject.Tests/Integration/Contracts/ReleaseCallDeleteContractTests.cs
-- [ ] T031 [P] [US3] Add integration test for delete and post-delete lookup in SpecProject.Tests/Integration/ReleaseCallDeleteTests.cs
-- [ ] T032 [P] [US3] Add unit test for delete not-found behavior in SpecProject.Tests/Unit/ReleaseCallDeleteRulesTests.cs
+- [X] T030 [P] [US3] Add contract test for DELETE by id in SpecProject.Tests/Integration/Contracts/ReleaseCallDeleteContractTests.cs
+- [X] T031 [P] [US3] Add integration test for delete and post-delete lookup in SpecProject.Tests/Integration/ReleaseCallDeleteTests.cs
+- [X] T032 [P] [US3] Add unit test for delete not-found behavior in SpecProject.Tests/Unit/ReleaseCallDeleteRulesTests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Extend application service with delete-by-id behavior in SpecProject/Application/Services/ReleaseCallService.cs
-- [ ] T034 [US3] Implement delete endpoint in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
-- [ ] T035 [US3] Add delete/not-found operational logs in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T033 [US3] Extend application service with delete-by-id behavior in SpecProject/Application/Services/ReleaseCallService.cs
+- [X] T034 [US3] Implement delete endpoint in SpecProject/Presentation/Controllers/ReleaseCallsController.cs
+- [X] T035 [US3] Add delete/not-found operational logs in SpecProject/Application/Services/ReleaseCallService.cs
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -119,11 +119,11 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T036 [P] Align runtime OpenAPI metadata with contract in SpecProject/Program.cs
-- [ ] T037 Validate OpenAPI contract examples and error schemas in specs/001-releasecall-crud/contracts/releasecall.openapi.yaml
-- [ ] T038 [P] Add quickstart validation notes after test run in specs/001-releasecall-crud/quickstart.md
-- [ ] T039 Run full test suite and fix residual failures in SpecProject.Tests/Integration/ReleaseCallCreateListTests.cs
-- [ ] T040 Perform final refactor and dead-code cleanup in SpecProject/Program.cs
+- [X] T036 [P] Align runtime OpenAPI metadata with contract in SpecProject/Program.cs
+- [X] T037 Validate OpenAPI contract examples and error schemas in specs/001-releasecall-crud/contracts/releasecall.openapi.yaml
+- [X] T038 [P] Add quickstart validation notes after test run in specs/001-releasecall-crud/quickstart.md
+- [X] T039 Run full test suite and fix residual failures in SpecProject.Tests/Integration/ReleaseCallCreateListTests.cs
+- [X] T040 Perform final refactor and dead-code cleanup in SpecProject/Program.cs
 
 ---
 

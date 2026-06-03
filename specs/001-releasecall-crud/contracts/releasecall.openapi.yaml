@@ -28,6 +28,11 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreateReleaseCallRequest'
+            examples:
+              default:
+                value:
+                  providerName: Fornecedor A
+                  lifeQty: 10
       responses:
         '201':
           description: CI criada com sucesso
@@ -35,6 +40,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReleaseCall'
+              examples:
+                default:
+                  value:
+                    id: 11111111-1111-1111-1111-111111111111
+                    createDate: '2026-06-03T12:00:00Z'
+                    modifiedDate: null
+                    providerName: Fornecedor A
+                    lifeQty: 10
         '400':
           $ref: '#/components/responses/BadRequest'
   /api/releasecalls/{id}:
@@ -66,6 +79,17 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/UpdateReleaseCallRequest'
+            examples:
+              providerNameOnly:
+                value:
+                  providerName: Fornecedor B
+              lifeQtyOnly:
+                value:
+                  lifeQty: 12
+              both:
+                value:
+                  providerName: Fornecedor B
+                  lifeQty: 12
       responses:
         '200':
           description: CI atualizada com sucesso
@@ -73,6 +97,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ReleaseCall'
+              examples:
+                default:
+                  value:
+                    id: 11111111-1111-1111-1111-111111111111
+                    createDate: '2026-06-03T12:00:00Z'
+                    modifiedDate: '2026-06-03T12:10:00Z'
+                    providerName: Fornecedor B
+                    lifeQty: 12
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -144,6 +176,13 @@ components:
       properties:
         message:
           type: string
+      examples:
+        badRequest:
+          value:
+            message: ProviderName is required.
+        notFound:
+          value:
+            message: ReleaseCall '11111111-1111-1111-1111-111111111111' was not found.
   responses:
     BadRequest:
       description: Requisicao invalida
@@ -151,9 +190,17 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            validation:
+              value:
+                message: At least one field must be informed for update.
     NotFound:
       description: Recurso nao encontrado
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            missing:
+              value:
+                message: ReleaseCall '11111111-1111-1111-1111-111111111111' was not found.
