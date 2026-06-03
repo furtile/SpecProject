@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-- Version change: N/A -> 1.0.0
+- Version change: 1.0.0 -> 1.1.0
 - Modified principles:
 	- Template Principle 1 -> I. API-First Contract Design
 	- Template Principle 2 -> II. Secure and Explicit Configuration
@@ -12,6 +12,12 @@ Sync Impact Report
 	- Development and Review Workflow
 - Removed sections:
 	- None
+- Updated technical directives:
+	- ASP.NET Core Web API
+	- Swagger/OpenAPI default configuration
+	- Entity Framework Core with SQLite
+	- Layered architecture / Clean Architecture
+	- xUnit for automated tests
 - Templates requiring updates:
 	- ✅ updated: .specify/templates/plan-template.md
 	- ✅ updated: .specify/templates/spec-template.md
@@ -58,6 +64,13 @@ Complexity Tracking section, including why a simpler approach was rejected.
 
 ## Technology and Delivery Constraints
 
+- The project MUST be implemented as an ASP.NET Core Web API.
+- Swagger/OpenAPI MUST be configured by default to document and test endpoints.
+- Data access MUST use Entity Framework Core with SQLite.
+- The codebase MUST follow a layered architecture (N-Layer / Clean Architecture)
+	with strict separation of concerns: domain models and business rules MUST be
+	isolated from infrastructure and data access concerns.
+- Automated tests MUST use xUnit.
 - Primary stack MUST remain ASP.NET Core on .NET (current target: net10.0)
 	unless an approved amendment updates this constitution.
 - Public endpoints MUST be represented in OpenAPI metadata for discoverability.
@@ -96,4 +109,4 @@ Compliance review expectations:
 - Runtime contributor guidance remains in .github/copilot-instructions.md and
 	MUST stay consistent with this constitution.
 
-**Version**: 1.0.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03
+**Version**: 1.1.0 | **Ratified**: 2026-06-03 | **Last Amended**: 2026-06-03
